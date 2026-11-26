@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Controllers;
 
 use Core\Pages;
+use Models\JuegoModel;
 use Models\JugadorModel;
 
 /**
@@ -20,7 +21,7 @@ class HomeController
 
         // Contadores: los calculan los modelos, el controlador solo los pasa a la vista
         $totalJugadores = (new JugadorModel(RUTA_JUGADORES))->total();
-        $totalJuegos = 0; // TODO: (new JuegoModel(RUTA_JUEGOS, RUTA_UPLOADS))->total() cuando Darío tenga su modelo
+        $totalJuegos = (new JuegoModel(RUTA_JUEGOS, RUTA_UPLOADS))->total();
 
         (new Pages())->render('Home/home', [
             'usuario'        => $usuario,
