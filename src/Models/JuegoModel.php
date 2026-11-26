@@ -77,4 +77,8 @@ class JuegoModel
             throw new RuntimeException('No se pudo registrar el juego.');
         }
     }
+    
+    public function total(): int{
+        return count($this->todos());
+    }
 }
